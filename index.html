@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro Strategy Funding Radar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Retro Strategy Funding Radar">
+          <img src="assets/retro-strategy-logo.jpeg" alt="" class="brand-mark" />
+          <span>Retro Strategy</span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav-link active" href="#overview">Dashboard</a>
+          <a class="nav-link" href="#strategies">Best strategies</a>
+          <a class="nav-link" href="#offers">Referral deals</a>
+          <a class="nav-link" href="#exchanges">Exchanges</a>
+        </nav>
+
+        <a class="telegram-card" href="https://t.me/retrostrategy" target="_blank" rel="noreferrer">
+          <span>Telegram channel</span>
+          <strong>t.me/retrostrategy</strong>
+        </a>
+
+        <div class="side-panel">
+          <span class="panel-label">Status</span>
+          <strong id="connectionState">Loading live data...</strong>
+          <small id="lastUpdated">Last update: --:--</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Retrodrops & Investments</p>
+            <h1>Funding Overview</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Обновить данные" title="Обновить данные">
+              <span aria-hidden="true">↻</span>
+            </button>
+            <a class="telegram-link" href="https://t.me/retrostrategy" target="_blank" rel="noreferrer">Telegram</a>
+            <a class="primary-link" href="#offers">Ссылки на DEX биржи с points boost</a>
+          </div>
+        </header>
+
+        <section class="hero-band" id="overview">
+          <div class="hero-copy">
+            <p>Сравнивай funding rates на DEX и находи пары, где можно фармить фандинг</p>
+            <div class="hero-stats" aria-label="Сводные метрики">
+              <div>
+                <span id="bestLong">--%</span>
+                <small>Best long funding</small>
+              </div>
+              <div>
+                <span id="bestShort">--%</span>
+                <small>Best short funding</small>
+              </div>
+              <div>
+                <span id="bestSpread">--%</span>
+                <small>Max spread</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="Фильтры">
+          <div class="segmented" id="periodControl" role="tablist" aria-label="Период funding">
+            <button class="segment active" type="button" data-period="1h">1h</button>
+            <button class="segment" type="button" data-period="8h">8h</button>
+            <button class="segment" type="button" data-period="1d">1d</button>
+            <button class="segment" type="button" data-period="1w">1w</button>
+            <button class="segment" type="button" data-period="1m">1m</button>
+          </div>
+          <label class="search-box">
+            <span>Search</span>
+            <input id="marketSearch" type="search" placeholder="BTC, ETH, SOL..." />
+          </label>
+        </section>
+
+        <section class="exchange-panel" aria-label="Биржи">
+          <div class="exchange-heading">
+            <span>Exchanges</span>
+            <strong id="selectedExchangeCount">All DEX selected</strong>
+          </div>
+          <div class="exchange-strip" id="exchanges">
+            <button class="exchange-chip active" type="button" data-exchange="all">All DEX</button>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="module chart-module" id="strategies">
+            <div class="module-header">
+              <div>
+                <p class="eyebrow">Best strategies</p>
+                <h2>Top funding spreads</h2>
+              </div>
+              <span class="badge">Live</span>
+            </div>
+            <canvas id="spreadChart" width="920" height="320" aria-label="График funding spread"></canvas>
+          </article>
+
+          <article class="module opportunities">
+            <div class="module-header">
+              <div>
+                <p class="eyebrow">Opportunities</p>
+                <h2>Arbitrage list</h2>
+              </div>
+            </div>
+            <div id="opportunityList" class="opportunity-list"></div>
+          </article>
+        </section>
+
+        <section class="module table-module">
+          <div class="module-header">
+            <div>
+              <p class="eyebrow">Markets</p>
+              <h2>Funding rates</h2>
+            </div>
+            <span id="marketCount" class="muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Market</th>
+                  <th>Exchange</th>
+                  <th>Funding</th>
+                  <th>Annualized</th>
+                  <th>Next funding</th>
+                  <th>Volume 24h</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ratesTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="offers" id="offers" aria-label="Реферальные предложения">
+          <div class="section-heading">
+            <p class="eyebrow">Referral deals</p>
+            <h2>Бонусы на биржах</h2>
+          </div>
+          <div class="offer-grid" id="offerGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
